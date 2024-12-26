@@ -182,9 +182,3 @@ sudo kubeadm init --pod-network-cidr=192.168.0.0/16
 # 노드 재가입
 sudo kubeadm join ...
 ```
-
-## 도움 받기
-
-- [Kubernetes 공식 문서](https://kubernetes.io/docs/tasks/debug/)
-- [GitHub 이슈](issues-link)
-- [커뮤니티 포럼](forum-link)

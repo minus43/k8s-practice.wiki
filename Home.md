@@ -42,21 +42,18 @@
 - 워커 노드 IP: 192.168.56.3, 192.168.56.4
 - 네트워크 대역: 192.168.56.0/24
 
-## 문서 관리
-
-- 최종 업데이트: YYYY-MM-DD
-- [변경 이력](Changelog)
-- [기여 가이드](Contributing)
-
 ## 도움말
 
-문제가 발생하거나 추가 지원이 필요한 경우:
-
-- [이슈 트래커](issues-link)에 문의
-- [트러블슈팅 가이드](Troubleshooting) 참조
+문제가 발생하거나 추가 지원이 필요한 경우 [트러블슈팅 가이드](Troubleshooting)를 참조하세요.
 
 ## 참고 자료
 
 - [Kubernetes 공식 문서](https://kubernetes.io/docs/)
 - [Calico 문서](https://docs.projectcalico.org/)
 - [Harbor 문서](https://goharbor.io/docs/)
+- [ArgoCD 문서](https://argo-cd.readthedocs.io/en/stable/)
+- [Jenkins 문서](https://www.jenkins.io/doc/)
+- [Prometheus & Grafana 문서](https://prometheus.io/docs/)
+- [OpenEBS 문서](https://openebs.io/docs/)
+- [Kubernetes Dashboard 문서](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/)
+- [Ingress Controller 문서](https://kubernetes.github.io/ingress-nginx/docs/)
