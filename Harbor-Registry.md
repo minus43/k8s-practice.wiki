@@ -50,7 +50,7 @@ kubectl get svc -n harbor
 
 ### 1. 접속 정보
 
-- URL: http://harbor.local:30443
+- URL: https://harbor.local:30443
 - ID: admin
 - PW: Harbor12345 (설치 시 지정한 비밀번호)
 
