@@ -75,110 +75,46 @@ kubectl patch pvc <pvc-name> -n <namespace> -p '{"metadata":{"finalizers":null}}
 
 ```bash
 # 인그레스 상태 확인
-kubectl get ingress -A
+kubectl get ingress --all-namespaces
 kubectl describe ingress <ingress-name> -n <namespace>
 
-# Nginx 인그레스 컨트롤러 로그 확인
+# 인그레스 컨트롤러 로그 확인
 kubectl logs -n ingress-nginx -l app.kubernetes.io/name=ingress-nginx
 ```
 
-## 서비스별 문제 해결
+## EFK 스택 문제
 
-### 1. Harbor
+### 1. Elasticsearch 문제
 
 ```bash
-# 인증서 문제
-sudo mkdir -p /etc/docker/certs.d/harbor.local:30443
-sudo cp ca.crt /etc/docker/certs.d/harbor.local:30443/
+# 클러스터 상태 확인
+kubectl exec -it -n logging elasticsearch-master-0 -- curl localhost:9200/_cluster/health
 
-# 로그인 문제
-docker login harbor.local:30443 -u admin -p Harbor12345
+# 로그 확인
+kubectl logs -f -n logging elasticsearch-master-0
+
+# 리소스 사용량 확인
+kubectl top pod -n logging elasticsearch-master-0
 ```
 
-### 2. ArgoCD
+### 2. Kibana 문제
 
 ```bash
-# 동기화 문제
-argocd app get <app-name>
-argocd app sync <app-name> --debug
+# Kibana 파드 상태 확인
+kubectl get pods -n logging | grep kibana
+kubectl logs -f -n logging <kibana-pod-name>
 
-# 저장소 연결 문제
-argocd repo list
-argocd repo add <repo-url> --username <username> --password <password>
+# Kibana 인그레스 확인
+kubectl describe ingress kibana-ingress -n logging
 ```
 
-### 3. Jenkins
+### 3. Fluentd 문제
 
 ```bash
-# 파이프라인 실패
-kubectl logs -n jenkins <jenkins-pod-name>
+# Fluentd 파드 상태 확인
+kubectl get pods -n logging | grep fluentd
+kubectl logs -f -n logging <fluentd-pod-name>
 
-# 플러그인 문제
-kubectl exec -it -n jenkins <jenkins-pod-name> -- jenkins-plugin-cli --list
-```
-
-### 4. Prometheus & Grafana
-
-```bash
-# 메트릭 수집 문제
-kubectl get servicemonitors -A
-kubectl get prometheusrules -A
-
-# Grafana 대시보드 문제
-kubectl get configmaps -n monitoring | grep grafana
-```
-
-## 일반적인 문제 해결 방법
-
-### 1. 리소스 상태 확인
-
-```bash
-# 전체 네임스페이스의 리소스 확인
-kubectl get all -A
-
-# 이벤트 확인
-kubectl get events -A --sort-by='.lastTimestamp'
-```
-
-### 2. 로그 수집
-
-```bash
-# 시스템 로그 확인
-sudo journalctl -xe
-
-# 컨테이너 로그 확인
-kubectl logs <pod-name> -n <namespace> --previous
-```
-
-### 3. 네트워크 진단
-
-```bash
-# DNS 확인
-nslookup kubernetes.default.svc.cluster.local
-
-# 서비스 연결성 확인
-kubectl run -it --rm debug --image=busybox -- wget -O- http://service-name:port
-```
-
-## 클러스터 복구
-
-### 1. 백업에서 복구
-
-```bash
-# etcd 복구
-sudo kubeadm init phase etcd restore --snapshot-file /backup/etcd-snapshot.db
-
-# 설정 복구
-kubectl apply -f backup-manifests/
-```
-
-### 2. 클러스터 재설정
-
-```bash
-# 클러스터 리셋
-sudo kubeadm reset
-sudo kubeadm init --pod-network-cidr=192.168.0.0/16
-
-# 노드 재가입
-sudo kubeadm join ...
+# 설정 확인
+kubectl get configmap -n logging fluentd-config -o yaml
 ```

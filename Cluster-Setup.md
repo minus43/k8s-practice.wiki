@@ -24,7 +24,22 @@ kubectl apply -f https://docs.projectcalico.org/manifests/calico.yaml
 sudo systemctl restart kubelet
 ```
 
-### 4. 클러스터 상태 확인
+### 4. Docker Hub 인증 설정
+
+```bash
+# Docker Hub 인증 시크릿 생성
+kubectl create secret docker-registry regcred \
+  --docker-server=https://index.docker.io/v1/ \
+  --docker-username=<your-username> \
+  --docker-password=<your-password> \
+  --docker-email=<your-email> \
+  -n default
+
+# 시크릿 생성 확인
+kubectl get secret regcred --output=yaml
+```
+
+### 5. 클러스터 상태 확인
 
 ```bash
 kubectl get nodes

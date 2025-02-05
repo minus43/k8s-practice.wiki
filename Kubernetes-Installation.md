@@ -113,6 +113,22 @@ sudo apt-get install -y kubelet kubeadm kubectl
 sudo apt-mark hold kubelet kubeadm kubectl
 ```
 
+### 7. Helm 설치
+
+```bash
+# Helm 설치 스크립트 다운로드 및 실행
+curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+
+# 설치 확인
+helm version
+
+# Helm 저장소 업데이트
+helm repo add stable https://charts.helm.sh/stable
+helm repo update
+```
+
+> 💡 **참고**: Helm은 쿠버네티스 패키지 매니저로, 이후 여러 애플리케이션 설치에 사용됩니다.
+
 ## 설치 확인
 
 ```bash

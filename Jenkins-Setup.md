@@ -24,38 +24,28 @@ helm repo update
 # Jenkins 네임스페이스 생성
 kubectl create namespace jenkins
 
-# Jenkins 설치
+# Jenkins 설치 (lts)
 helm install jenkins jenkins/jenkins \
   --namespace jenkins \
-  --set controller.serviceType=ClusterIP \
+  --set controller.image.tag=lts \
   --set controller.ingress.enabled=true \
   --set controller.ingress.ingressClassName=nginx \
   --set controller.ingress.hostName=jenkins.local
 ```
 
-### 3. 인그레스 설정
+> 💡 **참고**: slim 버전은 기본 버전의 절반 크기로, 필수 도구만 포함하고 있어 이미지 다운로드와 시작이 더 빠릅니다.
+
+### 3. 설치 확인
 
 ```bash
-cat <<EOF | kubectl apply -f -
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: jenkins-ingress
-  namespace: jenkins
-spec:
-  ingressClassName: nginx
-  rules:
-  - host: jenkins.local
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: jenkins
-            port:
-              number: 8080
-EOF
+# 파드 상태 확인
+kubectl get pods -n jenkins
+
+# 서비스 상태 확인
+kubectl get svc -n jenkins
+
+# 인그레스 상태 확인
+kubectl get ingress -n jenkins
 ```
 
 ## 초기 설정

@@ -16,6 +16,7 @@
 192.168.56.3 jenkins.local
 192.168.56.3 prometheus.local
 192.168.56.3 grafana.local
+192.168.56.3 kibana.local
 
 # 또는 다른 워커노드 사용 시
 # 192.168.56.4 dashboard.local
@@ -77,6 +78,16 @@ kubectl exec --namespace jenkins -it svc/jenkins -c jenkins -- /bin/cat /run/sec
 - ID: admin
 - PW: prom-operator
 
+### 7. Kibana
+
+- URL: https://kibana.local:30443
+- ID: elastic
+- PW 확인:
+
+```bash
+kubectl get secret elasticsearch-master-credentials -n logging -o jsonpath="{.data.password}" | base64 --decode
+```
+
 ## SSL/TLS 인증서 설정
 
 ### 1. 자체 서명 인증서 신뢰 설정
@@ -101,4 +112,4 @@ sudo cp ca.crt /etc/docker/certs.d/harbor.local:30443/
 - 포트 접근 불가
 - 인증 실패
 
-자세한 내용은 [트러블슈팅](Troubleshooting) 페이지를 참조하세요.
+자세한 내용은 [트러블슈팅](Troubleshooting.md) 페이지를 참조하세요.

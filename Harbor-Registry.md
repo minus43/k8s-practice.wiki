@@ -46,11 +46,27 @@ kubectl get pods -n harbor
 kubectl get svc -n harbor
 ```
 
+### 4. 인그레스 설정 확인 및 수정
+
+```bash
+# 인그레스 상태 확인
+kubectl get ingress -n harbor
+
+# 인그레스 수동 수정 (ingressClassName 추가)
+kubectl edit ingress harbor-ingress -n harbor
+
+# 다음 내용 추가
+spec:
+  ingressClassName: nginx
+```
+
+> 💡 **참고**: Harbor 설치 후 인그레스 클래스가 설정되지 않은 경우 위 과정으로 수동 설정이 필요할 수 있습니다.
+
 ## 초기 설정
 
 ### 1. 접속 정보
 
-- URL: http://harbor.local:30443
+- URL: https://harbor.local:30443
 - ID: admin
 - PW: Harbor12345 (설치 시 지정한 비밀번호)
 
